@@ -32,6 +32,14 @@
     border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
   .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
   .chip.sep { margin-inline-start: 8px; }
+  .chip.small { font-size: .85rem; padding: 5px 12px; background: transparent; }
+  .chip.small[aria-pressed="true"] { background: var(--ink); }
+  .chips.second { padding-top: 0; }
+  .row { display: flex; gap: 8px; }
+  .row .search { flex: 1; min-width: 0; }
+  .lucky { flex: none; font: inherit; font-weight: 600; padding: 0 14px; border-radius: 12px; border: 0;
+    background: #e0803a; color: #fff; cursor: pointer; white-space: nowrap; }
+  .lucky:disabled { opacity: .4; cursor: default; }
   main { padding: 18px 0 60px; }
   .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr 1fr; gap: 10px; } .card { padding: 10px 10px 10px; } .card .pic { margin: -10px -10px 4px; } .card h2 { font-size: .93rem; } .card .by { font-size: .78rem; } }
@@ -81,28 +89,36 @@
   <div class="wrap">
     <div class="top"><h1>מה בא לנו לאכול</h1><span class="count" id="count"></span></div>
     <div id="controls">
-      <input class="search" id="q" type="search" placeholder="חיפוש לפי שם, מצרך או יוצר" aria-label="חיפוש מתכון">
+      <div class="row"><input class="search" id="q" type="search" placeholder="חיפוש לפי שם, מצרך או יוצר" aria-label="חיפוש מתכון">
+        <button class="lucky" id="lucky">מה נאכל היום?</button></div>
       <div class="chips" id="chips"></div>
+      <div class="chips second" id="types"></div>
     </div>
   </div>
 </header>
 <main class="wrap" id="app"></main>
 
-<script src="recipes.js?v=3"></script>
+<script src="recipes.js?v=4"></script>
 <script>
 const CAT = { dairy: 'חלבי', meat: 'בשרי', dessert: 'קינוחים' };
 const SRC = { instagram: 'אינסטגרם', facebook: 'פייסבוק', tiktok: 'טיקטוק', web: 'אתר' };
-const state = { cat: 'all', only: false, q: '' };
+const state = { cat: 'all', type: '', only: false, quick: false, healthy: false, q: '' };
+const TYPES = ['עוף', 'בשר', 'פסטה ואטריות', 'אורז ופתיתים', 'סיר אחד', 'מרקים', 'תפוחי אדמה', 'מאפים ובצקים', 'ירקות וסלטים', 'מתוקים'];
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const title = r => r.title || ('מתכון מתוך ' + SRC[r.src]);
-const hay = r => [title(r), r.author, r.caption, (r.ingredients || []).join(' '), (r.tags || []).join(' ')].join(' ').toLowerCase();
+const hay = r => [title(r), r.author, r.caption, (r.ingredients || []).join(' '), (r.types || []).join(' ')].join(' ').toLowerCase();
 
+let shown = [];
 function chips() {
   const items = [['all', 'הכול'], ['dairy', 'חלבי'], ['meat', 'בשרי'], ['dessert', 'קינוחים']];
   document.getElementById('chips').innerHTML =
     items.map(([k, t]) => `<button class="chip" data-cat="${k}" aria-pressed="${state.cat === k}">${t}</button>`).join('') +
-    `<button class="chip sep" data-only="1" aria-pressed="${state.only}">רק עם מתכון כתוב</button>`;
+    `<button class="chip sep" data-flag="quick" aria-pressed="${state.quick}">מהיר</button>` +
+    `<button class="chip" data-flag="healthy" aria-pressed="${state.healthy}">בריא וקליל</button>` +
+    `<button class="chip" data-flag="only" aria-pressed="${state.only}">עם מתכון כתוב</button>`;
+  document.getElementById('types').innerHTML =
+    TYPES.map(t => `<button class="chip small" data-type="${t}" aria-pressed="${state.type === t}">${t}</button>`).join('');
 }
 
 function list() {
@@ -110,8 +126,12 @@ function list() {
   chips();
   const q = state.q.trim().toLowerCase();
   const rows = RECIPES.filter(r => (state.cat === 'all' || r.cat === state.cat)
+    && (!state.type || (r.types || []).includes(state.type))
+    && (!state.quick || r.quick) && (!state.healthy || r.healthy)
     && (!state.only || (r.ingredients && r.ingredients.length))
     && (!q || hay(r).includes(q)));
+  shown = rows;
+  document.getElementById('lucky').disabled = !rows.length;
   document.getElementById('count').textContent = rows.length + ' מתכונים';
   app.innerHTML = rows.length ? `<div class="grid">${rows.map(r => `
     <button class="card ${r.cat}" data-id="${r.id}">
@@ -182,8 +202,18 @@ app.addEventListener('click', ev => {
 });
 document.getElementById('chips').addEventListener('click', ev => {
   const b = ev.target.closest('.chip'); if (!b) return;
-  if (b.dataset.cat) state.cat = b.dataset.cat; else state.only = !state.only;
+  if (b.dataset.cat) state.cat = b.dataset.cat; else state[b.dataset.flag] = !state[b.dataset.flag];
   list();
+});
+document.getElementById('types').addEventListener('click', ev => {
+  const b = ev.target.closest('.chip'); if (!b) return;
+  state.type = state.type === b.dataset.type ? '' : b.dataset.type;
+  list();
+});
+document.getElementById('lucky').addEventListener('click', () => {
+  if (!shown.length) return;
+  listScroll = window.scrollY;
+  location.hash = shown[Math.floor(Math.random() * shown.length)].id;
 });
 document.getElementById('q').addEventListener('input', ev => { state.q = ev.target.value; list(); });
 window.addEventListener('hashchange', route);
