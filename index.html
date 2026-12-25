@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>מה בא לנו לאכול</title>
+<style>
+  :root {
+    --bg: #faf6f0; --card: #ffffff; --ink: #2b2420; --muted: #7d726a; --line: #ebe3d8;
+    --dairy: #2f7fb8; --dairy-bg: #e6f1f9;
+    --meat: #b8452f; --meat-bg: #fbe9e4;
+    --dessert: #a8478f; --dessert-bg: #f8e8f3;
+    --accent: #2b2420;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", "Arial Hebrew", "Noto Sans Hebrew", Arial, sans-serif; line-height: 1.5; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(250,246,240,.94);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 0 8px; }
+  h1 { font-size: 1.35rem; margin: 0; letter-spacing: -.01em; }
+  .count { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .search { width: 100%; font: inherit; padding: 11px 14px; border: 1px solid var(--line);
+    border-radius: 12px; background: #fff; color: var(--ink); }
+  .search:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 12px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; font: inherit; font-size: .92rem; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip.sep { margin-inline-start: 8px; }
+  main { padding: 18px 0 60px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .card { display: flex; flex-direction: column; gap: 8px; text-align: start; font: inherit; color: inherit;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 12px;
+    cursor: pointer; border-inline-start: 5px solid var(--c); min-height: 132px;
+    transition: transform .12s ease, box-shadow .12s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(60,40,20,.08); }
+  .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .card h2 { font-size: 1.02rem; margin: 0; line-height: 1.35; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .by { color: var(--muted); font-size: .85rem; margin-top: auto; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tag { font-size: .76rem; padding: 2px 9px; border-radius: 999px; background: var(--cbg); color: var(--c); font-weight: 600; }
+  .tag.plain { background: #f2ede6; color: var(--muted); font-weight: 500; }
+  .dairy { --c: var(--dairy); --cbg: var(--dairy-bg); }
+  .meat { --c: var(--meat); --cbg: var(--meat-bg); }
+  .dessert { --c: var(--dessert); --cbg: var(--dessert-bg); }
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; }
+
+  /* recipe page */
+  .back { font: inherit; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 8px 0; font-weight: 600; }
+  .recipe { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .recipe { grid-template-columns: minmax(320px, 400px) 1fr; align-items: start; } }
+  .player { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .player iframe { display: block; width: 100%; border: 0; height: min(78vh, 720px); background: #fff; }
+  .noplay { padding: 28px 18px; text-align: center; color: var(--muted); }
+  .open { display: block; text-align: center; text-decoration: none; font-weight: 600; padding: 12px;
+    background: var(--ink); color: #fff; }
+  .recipe h2 { font-size: 1.5rem; margin: 8px 0 4px; line-height: 1.3; }
+  .recipe h3 { font-size: 1.05rem; margin: 22px 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--c); display: inline-block; }
+  .recipe ul, .recipe ol { margin: 0; padding-inline-start: 22px; }
+  .recipe li { margin: 6px 0; }
+  .sub { font-weight: 700; margin: 14px 0 4px; }
+  .note { background: #fff; border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; color: var(--muted); margin-top: 14px; }
+  details { margin-top: 22px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .caption { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 10px; font-size: .95rem; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><h1>מה בא לנו לאכול</h1><span class="count" id="count"></span></div>
+    <div id="controls">
+      <input class="search" id="q" type="search" placeholder="חיפוש לפי שם, מצרך או יוצר" aria-label="חיפוש מתכון">
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+
+<script src="recipes.js"></script>
+<script>
+const CAT = { dairy: 'חלבי', meat: 'בשרי', dessert: 'קינוחים' };
+const SRC = { instagram: 'אינסטגרם', facebook: 'פייסבוק', tiktok: 'טיקטוק', web: 'אתר' };
+const state = { cat: 'all', only: false, q: '' };
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const title = r => r.title || ('מתכון מתוך ' + SRC[r.src]);
+const hay = r => [title(r), r.author, r.caption, (r.ingredients || []).join(' '), (r.tags || []).join(' ')].join(' ').toLowerCase();
+
+function chips() {
+  const items = [['all', 'הכול'], ['dairy', 'חלבי'], ['meat', 'בשרי'], ['dessert', 'קינוחים']];
+  document.getElementById('chips').innerHTML =
+    items.map(([k, t]) => `<button class="chip" data-cat="${k}" aria-pressed="${state.cat === k}">${t}</button>`).join('') +
+    `<button class="chip sep" data-only="1" aria-pressed="${state.only}">רק עם מתכון כתוב</button>`;
+}
+
+function list() {
+  document.getElementById('controls').hidden = false;
+  chips();
+  const q = state.q.trim().toLowerCase();
+  const rows = RECIPES.filter(r => (state.cat === 'all' || r.cat === state.cat)
+    && (!state.only || (r.ingredients && r.ingredients.length))
+    && (!q || hay(r).includes(q)));
+  document.getElementById('count').textContent = rows.length + ' מתכונים';
+  app.innerHTML = rows.length ? `<div class="grid">${rows.map(r => `
+    <button class="card ${r.cat}" data-id="${r.id}">
+      <div class="tags"><span class="tag">${CAT[r.cat]}</span><span class="tag plain">${SRC[r.src]}</span>
+        ${r.ingredients && r.ingredients.length ? '<span class="tag plain">מתכון כתוב</span>' : ''}</div>
+      <h2>${esc(title(r))}</h2>
+      <div class="by">${esc(r.author || r.host)}</div>
+    </button>`).join('')}</div>` : '<p class="empty">לא נמצאו מתכונים מתאימים</p>';
+}
+
+function embedUrl(r) {
+  if (r.noembed) return null;
+  if (r.src === 'instagram' && r.ig) return `https://www.instagram.com/${r.igkind}/${r.ig}/embed/`;
+  if (r.src === 'facebook' && r.fb) return 'https://www.facebook.com/plugins/video.php?show_text=false&href=' + encodeURIComponent(r.fb);
+  if (r.src === 'tiktok' && r.tt) return 'https://www.tiktok.com/embed/v2/' + r.tt;
+  return null;
+}
+
+function group(lines, ordered) {
+  let out = '', open = false;
+  const tag = ordered ? 'ol' : 'ul';
+  for (const l of lines) {
+    if (l.startsWith('#')) { if (open) { out += `</${tag}>`; open = false; } out += `<div class="sub">${esc(l.slice(1).trim())}</div>`; }
+    else { if (!open) { out += `<${tag}>`; open = true; } out += `<li>${esc(l)}</li>`; }
+  }
+  return out + (open ? `</${tag}>` : '');
+}
+
+function recipe(id) {
+  const r = RECIPES.find(x => x.id === id);
+  if (!r) { location.hash = ''; return; }
+  document.getElementById('controls').hidden = true;
+  document.getElementById('count').textContent = '';
+  const e = embedUrl(r);
+  const has = r.ingredients && r.ingredients.length;
+  app.innerHTML = `
+    <button class="back" id="back">→ חזרה לכל המתכונים</button>
+    <article class="recipe ${r.cat}">
+      <div class="player">
+        ${e ? `<iframe src="${e}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" title="סרטון המתכון"></iframe>`
+            : `<div class="noplay">את הסרטון הזה אי אפשר להציג בתוך האתר</div>`}
+        <a class="open" href="${esc(r.url)}" target="_blank" rel="noopener">פתיחה באתר ${SRC[r.src] === 'אתר' ? 'המקורי' : SRC[r.src]}</a>
+      </div>
+      <div>
+        <div class="tags"><span class="tag">${CAT[r.cat]}</span><span class="tag plain">${SRC[r.src]}</span>
+          ${r.author ? `<span class="tag plain">${esc(r.author)}</span>` : ''}</div>
+        <h2>${esc(title(r))}</h2>
+        ${has ? `<h3>מצרכים</h3>${group(r.ingredients, false)}` : ''}
+        ${r.steps && r.steps.length ? `<div></div><h3>אופן ההכנה</h3>${group(r.steps, true)}` : ''}
+        ${!has ? `<div class="note">${esc(r.note || 'לסרטון הזה לא צורף מתכון כתוב, צריך לצפות בסרטון עצמו')}</div>` : ''}
+        ${r.caption ? `<details><summary>הטקסט המקורי של הפוסט</summary><div class="caption">${esc(r.caption)}</div></details>` : ''}
+      </div>
+    </article>`;
+  document.getElementById('back').onclick = () => { history.length > 1 ? history.back() : (location.hash = ''); };
+  window.scrollTo(0, 0);
+}
+
+let listScroll = 0;
+function route() {
+  const id = location.hash.slice(1);
+  if (id) recipe(id); else { list(); window.scrollTo(0, listScroll); }
+}
+app.addEventListener('click', ev => {
+  const c = ev.target.closest('.card');
+  if (c) { listScroll = window.scrollY; location.hash = c.dataset.id; }
+});
+document.getElementById('chips').addEventListener('click', ev => {
+  const b = ev.target.closest('.chip'); if (!b) return;
+  if (b.dataset.cat) state.cat = b.dataset.cat; else state.only = !state.only;
+  list();
+});
+document.getElementById('q').addEventListener('input', ev => { state.q = ev.target.value; list(); });
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
