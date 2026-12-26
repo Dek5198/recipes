@@ -181,18 +181,6 @@ const RECIPES = [
   "healthy": 1
  },
  {
-  "id": "r061",
-  "cat": "dairy",
-  "src": "instagram",
-  "host": "instagram.com",
-  "url": "https://www.instagram.com/reel/DfhGHhisUnP",
-  "date": "2026-12-19",
-  "ig": "DfhGHhisUnP",
-  "igkind": "reel",
-  "noembed": true,
-  "note": "הפוסט הוסר או נחסם להצגה מחוץ לאינסטגרם"
- },
- {
   "id": "r199",
   "cat": "meat",
   "src": "facebook",
@@ -1251,18 +1239,6 @@ const RECIPES = [
    "בשר",
    "ירקות וסלטים"
   ]
- },
- {
-  "id": "r234",
-  "cat": "dessert",
-  "src": "instagram",
-  "host": "instagram.com",
-  "url": "https://www.instagram.com/reel/DfAIsqFI_TS",
-  "date": "2026-11-03",
-  "ig": "DfAIsqFI_TS",
-  "igkind": "reel",
-  "noembed": true,
-  "note": "הפוסט הוסר או נחסם להצגה מחוץ לאינסטגרם"
  },
  {
   "id": "r183",
@@ -2828,15 +2804,6 @@ const RECIPES = [
   "healthy": 1
  },
  {
-  "id": "r165",
-  "cat": "meat",
-  "src": "facebook",
-  "host": "facebook.com",
-  "url": "https://www.facebook.com/share/r/1C9pPBCgSd",
-  "date": "2026-09-03",
-  "fb": "https://www.facebook.com/reel/1108125288456699"
- },
- {
   "id": "r162",
   "cat": "meat",
   "src": "facebook",
@@ -3037,30 +3004,6 @@ const RECIPES = [
    "מתוקים"
   ],
   "healthy": 1
- },
- {
-  "id": "r029",
-  "cat": "dairy",
-  "src": "instagram",
-  "host": "instagram.com",
-  "url": "https://www.instagram.com/reel/DZfW4T-oX9q",
-  "date": "2026-08-23",
-  "ig": "DZfW4T-oX9q",
-  "igkind": "reel",
-  "noembed": true,
-  "note": "הפוסט הוסר או נחסם להצגה מחוץ לאינסטגרם"
- },
- {
-  "id": "r030",
-  "cat": "dairy",
-  "src": "instagram",
-  "host": "instagram.com",
-  "url": "https://www.instagram.com/reel/DWTtSxuCPoV",
-  "date": "2026-08-23",
-  "ig": "DWTtSxuCPoV",
-  "igkind": "reel",
-  "noembed": true,
-  "note": "הפוסט הוסר או נחסם להצגה מחוץ לאינסטגרם"
  },
  {
   "id": "r160",
@@ -3571,18 +3514,6 @@ const RECIPES = [
   ]
  },
  {
-  "id": "r149",
-  "cat": "meat",
-  "src": "instagram",
-  "host": "instagram.com",
-  "url": "https://www.instagram.com/reel/DbbKm_gIGxS",
-  "date": "2026-07-31",
-  "ig": "DbbKm_gIGxS",
-  "igkind": "reel",
-  "noembed": true,
-  "note": "הפוסט הוסר או נחסם להצגה מחוץ לאינסטגרם"
- },
- {
   "id": "r148",
   "cat": "meat",
   "src": "instagram",
@@ -3705,18 +3636,6 @@ const RECIPES = [
    "ירקות וסלטים"
   ],
   "quick": 1
- },
- {
-  "id": "r028",
-  "cat": "dairy",
-  "src": "instagram",
-  "host": "instagram.com",
-  "url": "https://www.instagram.com/reel/DaYlv4DIDbc",
-  "date": "2026-07-05",
-  "ig": "DaYlv4DIDbc",
-  "igkind": "reel",
-  "noembed": true,
-  "note": "הפוסט הוסר או נחסם להצגה מחוץ לאינסטגרם"
  },
  {
   "id": "r027",
@@ -4323,18 +4242,6 @@ const RECIPES = [
   "healthy": 1
  },
  {
-  "id": "r135",
-  "cat": "meat",
-  "src": "instagram",
-  "host": "instagram.com",
-  "url": "https://www.instagram.com/reel/DXUexmwCL93",
-  "date": "2026-05-09",
-  "ig": "DXUexmwCL93",
-  "igkind": "reel",
-  "noembed": true,
-  "note": "הפוסט הוסר או נחסם להצגה מחוץ לאינסטגרם"
- },
- {
   "id": "r134",
   "cat": "meat",
   "src": "instagram",
@@ -4506,15 +4413,6 @@ const RECIPES = [
    "מאפים ובצקים"
   ],
   "healthy": 1
- },
- {
-  "id": "r131",
-  "cat": "meat",
-  "src": "facebook",
-  "host": "facebook.com",
-  "url": "https://www.facebook.com/share/r/1ENEc4Mn8b",
-  "date": "2026-04-22",
-  "fb": "https://www.facebook.com/reel/1286457990276661"
  },
  {
   "id": "r130",
@@ -6631,14 +6529,6 @@ const RECIPES = [
   ]
  },
  {
-  "id": "r209",
-  "cat": "dessert",
-  "src": "facebook",
-  "host": "facebook.com",
-  "url": "https://www.facebook.com/share/r/17YMbyX9gT",
-  "date": "2025-12-26"
- },
- {
   "id": "r099",
   "cat": "meat",
   "src": "instagram",
@@ -7924,14 +7814,6 @@ const RECIPES = [
    "פסטה ואטריות"
   ],
   "quick": 1
- },
- {
-  "id": "r070",
-  "cat": "meat",
-  "src": "facebook",
-  "host": "facebook.com",
-  "url": "https://www.facebook.com/share/r/15MrVEXyjw",
-  "date": "2025-08-23"
  },
  {
   "id": "r068",
